@@ -1,0 +1,25 @@
+name: PR Check
+
+# プルリクエストが作成・更新されたときに実行
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check-readme:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. PRのコード（ファイル）をランナーに取得する
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. README.md の存在と行数をチェックする
+      - name: Check README.md
+        run: |
+          if [ -f README.md ]; then
+            echo "README.md が見つかりました！"
+            wc -l README.md
+          else
+            echo "エラー: README.md がありません"
+            exit 1
+          fi
