@@ -1,0 +1,13 @@
+name: Hello World Workflow
+
+# ワークフローを実行するきっかけ（イベント）
+on:
+  push:              # コードがプッシュ（コミット）されたとき
+  workflow_dispatch: # Actionsタブから手動で実行したとき
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest # GitHubが用意するLinux仮想マシンで実行
+    steps:
+      - name: Print greeting
+        run: echo "Hello, GitHub Actions!"
